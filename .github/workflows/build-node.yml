@@ -1,0 +1,61 @@
+# Builds the Node SEA executable used for the releases in this repository.
+# The release ZIP also adds OpenCode.bat, photon_rs_bg.wasm and README.txt.
+
+name: build-opencode-node
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: OpenCode git ref to build
+        required: true
+        default: v2.4.5
+      version:
+        description: Version to embed in the binary
+        required: true
+        default: 2.4.5
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout OpenCode source
+        uses: actions/checkout@v4
+        with:
+          repository: anomalyco/opencode
+          ref: ${{ inputs.ref }}
+          path: source
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        working-directory: source
+        run: bun install --os=win32 --cpu=x64
+
+      - name: Build single Node executable
+        working-directory: source
+        env:
+          OPENCODE_CHANNEL: latest
+          OPENCODE_VERSION: ${{ inputs.version }}
+        run: bun run --cwd packages/cli build:node --single --skip-install
+
+      - name: Verify executable
+        working-directory: source
+        shell: pwsh
+        run: |
+          .\packages\cli\dist\node\cli-node-windows-x64\bin\opencode2-node.exe --version
+          .\packages\cli\dist\node\cli-node-windows-x64\bin\opencode2-node.exe --help | Select-Object -First 5
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: opencode2-node-windows-x64
+          path: source/packages/cli/dist/node/cli-node-windows-x64/bin/opencode2-node.exe
+          if-no-files-found: error

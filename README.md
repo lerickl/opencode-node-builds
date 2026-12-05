@@ -42,7 +42,6 @@ Keep `OpenCode.bat`, `bin\opencode2-node.exe`, and `bin\photon_rs_bg.wasm` toget
 - Windows x64.
 - No Node.js installation needed; the runtime is embedded in the executable.
 - About 200 MB of free disk space.
-- 4 GB of RAM recommended.
 
 ## Build details
 

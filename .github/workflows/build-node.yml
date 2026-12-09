@@ -9,11 +9,11 @@ on:
       ref:
         description: OpenCode git ref to build
         required: true
-        default: v2.4.5
+        default: v2.5.1
       version:
         description: Version to embed in the binary
         required: true
-        default: 2.4.5
+        default: 2.5.1
 
 permissions:
   contents: read

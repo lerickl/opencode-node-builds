@@ -36,6 +36,11 @@ jobs:
           $path = "packages/cli/src/node/index.ts"
           $content = Get-Content $path -Raw
           Set-Content $path ('import "./bun-shim"' + "`n" + $content) -Encoding UTF8
+          $runtime = "packages/plugin/src/runtime.ts"
+          $text = Get-Content $runtime -Raw
+          if (-not $text.Contains('if (typeof Bun === "undefined") return {}')) { throw "plugin runtime check not found" }
+          $text = $text.Replace('if (typeof Bun === "undefined") return {}', 'if (typeof Bun === "undefined" || process.versions.bun === undefined) return {}')
+          Set-Content $runtime $text -Encoding UTF8
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2

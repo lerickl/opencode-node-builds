@@ -14,8 +14,11 @@ These builds use **Node.js SEA** (Single Executable Application) instead, so the
 
 | Version | Windows x64 | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| **v2.5.1** | [opencode-node-win-x64-2.5.1.zip](https://github.com/lerickl/opencode-node-builds/releases/download/v2.5.1/opencode-node-win-x64-2.5.1.zip) | 81.1 MiB | `1b862070a3e79a3df18e6ede082677c675a7f47abed8ce8e7c4ab44f34ba36d9` |
+| **v2.5.1-node.1** | [opencode-node-win-x64-2.5.1-node.1.zip](https://github.com/lerickl/opencode-node-builds/releases/download/v2.5.1-node.1/opencode-node-win-x64-2.5.1-node.1.zip) | 81.1 MiB | `c0bc6e222b8a39a69555ef126ea13d3e88031e567bd5ebdf346ab026fb8c22b5` |
+| v2.5.1 | [opencode-node-win-x64-2.5.1.zip](https://github.com/lerickl/opencode-node-builds/releases/download/v2.5.1/opencode-node-win-x64-2.5.1.zip) | 81.1 MiB | `1b862070a3e79a3df18e6ede082677c675a7f47abed8ce8e7c4ab44f34ba36d9` |
 | v2.4.5 | [opencode-node-win-x64-2.4.5.zip](https://github.com/lerickl/opencode-node-builds/releases/download/v2.4.5/opencode-node-win-x64-2.4.5.zip) | 80.9 MiB | `333f6453d2a3b79018f8da778e778a387215223cc98fe110413f2e5e1cd0b047` |
+
+`v2.5.1-node.1` is the recommended build. It adds a Bun compatibility shim (`Bun.file`, `Bun.write`, `Bun.hash`, `Bun.CryptoHasher`, `Bun.SHA256`, `Bun.sleep`) so pasting images and local files works in the TUI on the Node runtime. The original `v2.5.1` build can still send images with `opencode run --file`, but TUI clipboard paste fails with `Bun is not defined`.
 
 More versions: [Releases](https://github.com/lerickl/opencode-node-builds/releases).
 
@@ -48,6 +51,7 @@ Keep `OpenCode.bat`, `bin\opencode2-node.exe`, and `bin\photon_rs_bg.wasm` toget
 
 - **Source:** [anomalyco/opencode](https://github.com/anomalyco/opencode) tag [`v2.5.1`](https://github.com/anomalyco/opencode/releases/tag/v2.5.1) (commit `d98c6c1`).
 - **Build script:** `packages/cli/script/build-node.ts` (Node 26.4.0 SEA).
+- **Node patch:** Bun compatibility shim for TUI media, plus a guard that keeps the Bun plugin runtime disabled under Node.
 - **Runner:** GitHub Actions, Windows Server 2025.
 - **Workflow:** [`.github/workflows/build-node.yml`](.github/workflows/build-node.yml).
 
@@ -58,19 +62,19 @@ The workflow builds the Node SEA executable. The release ZIP also includes the l
 The release includes `SHA256SUMS.txt`. On Windows PowerShell:
 
 ```powershell
-Get-FileHash .\opencode-node-win-x64-2.5.1.zip -Algorithm SHA256
+Get-FileHash .\opencode-node-win-x64-2.5.1-node.1.zip -Algorithm SHA256
 ```
 
 Expected ZIP hash:
 
 ```text
-1b862070a3e79a3df18e6ede082677c675a7f47abed8ce8e7c4ab44f34ba36d9
+c0bc6e222b8a39a69555ef126ea13d3e88031e567bd5ebdf346ab026fb8c22b5
 ```
 
 Executable hash (`cli-node-windows-x64/bin/opencode2-node.exe`):
 
 ```text
-7d442becb33535ac6d931c745c028580bd8aeb5ac7ad980fc3ebae4a260ad538
+b5d79500ad489a8c029ec13f0bba8a88a64d32b38be494fffa4116914f062ac5
 ```
 
 ## License and disclaimer

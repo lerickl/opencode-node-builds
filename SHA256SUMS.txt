@@ -1,3 +1,5 @@
+c0bc6e222b8a39a69555ef126ea13d3e88031e567bd5ebdf346ab026fb8c22b5  opencode-node-win-x64-2.5.1-node.1.zip
+b5d79500ad489a8c029ec13f0bba8a88a64d32b38be494fffa4116914f062ac5  cli-node-windows-x64-2.5.1-node.1/bin/opencode2-node.exe
 1b862070a3e79a3df18e6ede082677c675a7f47abed8ce8e7c4ab44f34ba36d9  opencode-node-win-x64-2.5.1.zip
 7d442becb33535ac6d931c745c028580bd8aeb5ac7ad980fc3ebae4a260ad538  cli-node-windows-x64-2.5.1/bin/opencode2-node.exe
 333f6453d2a3b79018f8da778e778a387215223cc98fe110413f2e5e1cd0b047  opencode-node-win-x64-2.4.5.zip

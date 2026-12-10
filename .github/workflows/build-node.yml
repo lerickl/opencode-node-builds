@@ -1,6 +1,3 @@
-# Builds the Node SEA executable used for the releases in this repository.
-# The release ZIP also adds OpenCode.bat, photon_rs_bg.wasm and README.txt.
-
 name: build-opencode-node
 
 on:
@@ -29,6 +26,16 @@ jobs:
           repository: anomalyco/opencode
           ref: ${{ inputs.ref }}
           path: source
+
+      - name: Patch Node Bun file shim
+        working-directory: source
+        shell: pwsh
+        run: |
+          $shim = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String("aW1wb3J0IHsgcmVhZEZpbGVTeW5jLCBzdGF0U3luYywgd3JpdGVGaWxlU3luYyB9IGZyb20gIm5vZGU6ZnMiCmltcG9ydCB7IGV4dG5hbWUgfSBmcm9tICJub2RlOnBhdGgiCgpjb25zdCBidW5NaW1lOiBSZWNvcmQ8c3RyaW5nLCBzdHJpbmc+ID0gewogICIucG5nIjogImltYWdlL3BuZyIsCiAgIi5qcGciOiAiaW1hZ2UvanBlZyIsCiAgIi5qcGVnIjogImltYWdlL2pwZWciLAogICIuZ2lmIjogImltYWdlL2dpZiIsCiAgIi53ZWJwIjogImltYWdlL3dlYnAiLAogICIuc3ZnIjogImltYWdlL3N2Zyt4bWwiLAogICIucGRmIjogImFwcGxpY2F0aW9uL3BkZiIsCiAgIi5tcDQiOiAidmlkZW8vbXA0IiwKICAiLm1vdiI6ICJ2aWRlby9xdWlja3RpbWUiLAogICIubTR2IjogInZpZGVvL3gtbTR2IiwKICAiLnR4dCI6ICJ0ZXh0L3BsYWluIiwKICAiLm1kIjogInRleHQvbWFya2Rvd24iLAogICIuanNvbiI6ICJhcHBsaWNhdGlvbi9qc29uIiwKfQoKZnVuY3Rpb24gYnVuRmlsZShpbnB1dDogc3RyaW5nIHwgVVJMKSB7CiAgY29uc3QgZmlsZSA9IHR5cGVvZiBpbnB1dCA9PT0gInN0cmluZyIgPyBpbnB1dCA6IGlucHV0LnRvU3RyaW5nKCkKICBjb25zdCBpbmZvID0gKCkgPT4gewogICAgdHJ5IHsKICAgICAgcmV0dXJuIHN0YXRTeW5jKGZpbGUpCiAgICB9IGNhdGNoIHsKICAgICAgcmV0dXJuIHVuZGVmaW5lZAogICAgfQogIH0KICBjb25zdCBieXRlcyA9ICgpID0+IHJlYWRGaWxlU3luYyhmaWxlKQogIGNvbnN0IHNsaWNlID0gKHN0YXJ0ID0gMCwgZW5kPzogbnVtYmVyKSA9PiB7CiAgICBjb25zdCBkYXRhID0gYnl0ZXMoKS5zdWJhcnJheShzdGFydCwgZW5kKQogICAgcmV0dXJuIHsKICAgICAgYXJyYXlCdWZmZXI6IGFzeW5jICgpID0+IGRhdGEuYnVmZmVyLnNsaWNlKGRhdGEuYnl0ZU9mZnNldCwgZGF0YS5ieXRlT2Zmc2V0ICsgZGF0YS5ieXRlTGVuZ3RoKSwKICAgICAgdGV4dDogYXN5bmMgKCkgPT4gZGF0YS50b1N0cmluZygidXRmOCIpLAogICAgICBqc29uOiBhc3luYyAoKSA9PiBKU09OLnBhcnNlKGRhdGEudG9TdHJpbmcoInV0ZjgiKSksCiAgICB9CiAgfQogIHJldHVybiB7CiAgICBnZXQgdHlwZSgpIHsKICAgICAgcmV0dXJuIGJ1bk1pbWVbZXh0bmFtZShmaWxlKS50b0xvd2VyQ2FzZSgpXSA/PyAiYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtIgogICAgfSwKICAgIGdldCBzaXplKCkgewogICAgICByZXR1cm4gaW5mbygpPy5zaXplID8/IDAKICAgIH0sCiAgICBnZXQgbGFzdE1vZGlmaWVkKCkgewogICAgICByZXR1cm4gaW5mbygpPy5tdGltZU1zID8/IDAKICAgIH0sCiAgICBleGlzdHM6IGFzeW5jICgpID0+ICEhaW5mbygpPy5pc0ZpbGUoKSwKICAgIGFycmF5QnVmZmVyOiBhc3luYyAoKSA9PiB7CiAgICAgIGNvbnN0IGRhdGEgPSBieXRlcygpCiAgICAgIHJldHVybiBkYXRhLmJ1ZmZlci5zbGljZShkYXRhLmJ5dGVPZmZzZXQsIGRhdGEuYnl0ZU9mZnNldCArIGRhdGEuYnl0ZUxlbmd0aCkKICAgIH0sCiAgICB0ZXh0OiBhc3luYyAoKSA9PiBieXRlcygpLnRvU3RyaW5nKCJ1dGY4IiksCiAgICBqc29uOiBhc3luYyAoKSA9PiBKU09OLnBhcnNlKGJ5dGVzKCkudG9TdHJpbmcoInV0ZjgiKSksCiAgICBzbGljZSwKICB9Cn0KCmlmICh0eXBlb2YgKGdsb2JhbFRoaXMgYXMgYW55KS5CdW4gPT09ICJ1bmRlZmluZWQiKSB7CiAgOyhnbG9iYWxUaGlzIGFzIGFueSkuQnVuID0gewogICAgZmlsZTogYnVuRmlsZSwKICAgIHdyaXRlOiBhc3luYyAoaW5wdXQ6IHN0cmluZyB8IFVSTCwgZGF0YTogc3RyaW5nIHwgVWludDhBcnJheSB8IEFycmF5QnVmZmVyKSA9PiB7CiAgICAgIGNvbnN0IHZhbHVlID0gdHlwZW9mIGRhdGEgPT09ICJzdHJpbmciID8gQnVmZmVyLmZyb20oZGF0YSkgOiBCdWZmZXIuZnJvbShkYXRhIGFzIGFueSkKICAgICAgd3JpdGVGaWxlU3luYyh0eXBlb2YgaW5wdXQgPT09ICJzdHJpbmciID8gaW5wdXQgOiBpbnB1dC50b1N0cmluZygpLCB2YWx1ZSkKICAgICAgcmV0dXJuIHZhbHVlLmJ5dGVMZW5ndGgKICAgIH0sCiAgfQp9Cg=="))
+          Set-Content "packages/cli/src/node/bun-shim.ts" -Value $shim -Encoding UTF8
+          $path = "packages/cli/src/node/index.ts"
+          $content = Get-Content $path -Raw
+          Set-Content $path ('import "./bun-shim"' + "`n" + $content) -Encoding UTF8
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2

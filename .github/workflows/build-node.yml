@@ -56,7 +56,7 @@ jobs:
         env:
           OPENCODE_CHANNEL: latest
           OPENCODE_VERSION: ${{ inputs.version }}
-        run: bun run --cwd packages/cli build:node --single --skip-install
+        run: bun run --cwd packages/cli build:node --single --skip-install --skip-web-ui
 
       - name: Verify executable
         working-directory: source
